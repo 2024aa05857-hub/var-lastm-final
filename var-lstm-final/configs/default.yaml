@@ -1,0 +1,69 @@
+# All hyperparameters in one place for reproducibility.
+
+data:
+  start_date: "2018-01-01"
+  end_date:   "2025-12-31"
+  index_ticker: "^NSEI"
+  vix_ticker:   "^INDIAVIX"
+  cache_dir:    "data"
+  use_synthetic_on_failure: true   # graceful fallback for sandbox / offline use
+  constituents:
+    - RELIANCE.NS
+    - TCS.NS
+    - HDFCBANK.NS
+    - INFY.NS
+    - ICICIBANK.NS
+    - HINDUNILVR.NS
+    - ITC.NS
+    - LT.NS
+    - SBIN.NS
+    - BHARTIARTL.NS
+
+portfolios:
+  count: 9
+  schemes: [equal_weight, market_cap_weight, sector_tilted]
+  initial_value: 10000000     # ₹1 crore
+
+var:
+  confidence_levels: [0.99, 0.95]
+  horizon_days: 1
+  historical_window: 250
+  ewma_lambda: 0.94
+
+lstm:
+  sequence_length: 60
+  hidden_size: 32
+  num_layers: 2
+  dropout: 0.2
+  features:
+    - return
+    - abs_return
+    - realized_vol_5d
+    - realized_vol_22d
+    - vix
+    - vix_change
+
+training:
+  seed: 42
+  batch_size: 64
+  epochs: 25
+  learning_rate: 0.001
+  early_stopping_patience: 5
+  train_end_date: "2022-12-31"
+  val_end_date:   "2023-12-31"
+
+backtest:
+  start_date: "2024-01-01"
+  end_date:   "2025-12-31"
+
+stress_events:
+  - name: "COVID-19 drawdown"
+    start: "2020-02-15"
+    end:   "2020-04-30"
+  - name: "2024 Indian general election"
+    start: "2024-05-25"
+    end:   "2024-06-15"
+
+dashboard:
+  default_portfolio_scheme: "market_cap_weight"
+  port: 8501

@@ -1,0 +1,5 @@
+Estimator,Obs,Breaches,Breach Rate,Expected Rate,Avg VaR,Kupiec p,Kupiec,Christoffersen p,Christoffersen
+hist_var_99,523,4,0.76%,1.00%,0.0216,0.573,PASS,0.827,PASS
+param_var_99,523,4,0.76%,1.00%,0.0191,0.573,PASS,0.827,PASS
+es_99,523,2,0.38%,1.00%,0.0234,0.105,PASS,0.266,PASS
+lstm_var_99,522,0,0.00%,1.00%,0.0333,0.000,FAIL,0.000,FAIL

@@ -1,0 +1,10 @@
+Portfolio,Scheme,N days,Classical EWMA avg VaR,Classical PASS,Blended avg VaR,Blended breaches,Blended Kupiec p,Blended Christ p,Blended PASS,Blend <= Classical capital
+equal_weight_01,equal_weight,522,2.33%,True,2.50%,4,0.576,0.829,True,False
+equal_weight_02,equal_weight,522,2.30%,True,2.50%,2,0.105,0.267,True,False
+equal_weight_03,equal_weight,522,2.16%,True,2.49%,1,0.023,0.075,False,False
+market_cap_weight_01,market_cap_weight,522,2.49%,True,2.52%,5,0.922,0.948,True,False
+market_cap_weight_02,market_cap_weight,522,2.18%,True,2.49%,2,0.105,0.267,True,False
+market_cap_weight_03,market_cap_weight,522,2.42%,True,2.51%,3,0.289,0.560,True,False
+sector_tilted_01,sector_tilted,522,2.33%,True,2.50%,2,0.105,0.267,True,False
+sector_tilted_02,sector_tilted,522,2.19%,True,2.49%,2,0.105,0.267,True,False
+sector_tilted_03,sector_tilted,522,2.43%,True,2.51%,2,0.105,0.267,True,False
